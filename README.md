@@ -4,6 +4,8 @@ Lattice 0 is a design for a runtime where code is **content-addressed** (identif
 
 This repository is the first, small, working slice of that design: a `no_std` Rust kernel and a few Python components, all tested. The larger system is described in the [roadmap](#roadmap) and is **not built yet**.
 
+**New here?** The [documentation](docs/README.md) has a path for every kind of reader, from [plain English](docs/plain-english.md) to the [kernel API](docs/kernel.md).
+
 ## What's here
 
 ### `crates/lattice0-kernel` (Rust, `#![no_std]`, no `unsafe`)
@@ -30,6 +32,7 @@ All errors are returned as values; nothing panics on caller input. CI also build
 ### Other files
 
 - `wit/capability-arena.wit`: a draft WebAssembly Component Model interface for the arena. Not yet implemented by any component.
+- `examples/python_tour.py` and `crates/lattice0-kernel/examples/tour.rs`: runnable tours of every module.
 - `examples/mcp-client-settings.json`: client config for the planned MCP gateway server (see roadmap). There is no server in this repo yet.
 
 ## Quickstart
@@ -42,7 +45,13 @@ cargo clippy --all-targets -- -D warnings
 # Python
 python3 -m unittest discover -s tests -t . -v
 python3 -m lattice0.tco --services 200 --migration-hrs 80
+
+# Guided tours
+cargo run -p lattice0-kernel --example tour
+python3 examples/python_tour.py
 ```
+
+Full walkthrough: [docs/getting-started.md](docs/getting-started.md).
 
 Current status: 20 Rust tests and 26 Python tests pass; clippy is clean with `-D warnings`.
 
@@ -72,6 +81,8 @@ Here's the difference in one table:
 The kernel in this repo implements small pieces of the right-hand column (arenas, effect masks, admission gates). The rest is the roadmap.
 
 ## Roadmap
+
+Details in [docs/status.md](docs/status.md).
 
 Planned, not yet built:
 
