@@ -1,0 +1,13 @@
+[package]
+name = "lattice0-kernel"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Allocation-free, no_std building blocks for the Lattice 0 prototype"
+rust-version = "1.70"
+
+[lib]
+path = "src/lib.rs"
+
+[lints.rust]
+unsafe_code = "forbid"

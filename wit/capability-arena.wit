@@ -1,0 +1,16 @@
+package lattice0:fabric@1.0.0;
+
+interface capability-arena {
+    record arena-slice {
+        offset: u64,
+        len: u64,
+        align: u32,
+    }
+    variant kernel-error {
+        arena-oom(u64),
+        invalid-alignment(u32),
+        capability-denied(u64),
+        tamper-detected,
+    }
+    exec-aligned: func(input: arena-slice, effect-mask: u64) -> result<arena-slice, kernel-error>;
+}

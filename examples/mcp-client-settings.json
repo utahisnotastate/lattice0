@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "lattice0-apex-b": {
+      "httpUrl": "http://127.0.0.1:8723/mcp",
+      "trust": false,
+      "headers": {
+        "Authorization": "Bearer ${LATTICE0_MCP_TOKEN}",
+        "X-MCP-Protocol-Version": "2026-07-28"
+      },
+      "includeTools": [
+        "lattice_resolve_dag",
+        "lattice_lift_bytecode",
+        "lattice_smt_discharge",
+        "lattice_diff_oracle",
+        "lattice_verify_snapshot",
+        "lattice_calm_check",
+        "lattice_dst_sim",
+        "lattice_cegis_verify",
+        "lattice_telemetry_sla"
+      ]
+    }
+  }
+}
